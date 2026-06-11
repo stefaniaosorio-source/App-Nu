@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Nu Colombia</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --purple:#820AD1;
+  --purple-light:#a64de6;
+  --purple-dim:#2d0a52;
+  --bg:#0a0010;
+  --surface:#120020;
+  --surface2:#1c0030;
+  --surface3:#260840;
+  --border:#2e0f50;
+  --text:#ffffff;
+  --muted:#9980b3;
+  --muted2:#6b5585;
+  --green:#00c875;
+  --red:#ff4d4d;
+  --yellow:#f5c518;
+}
+
+body{
+  background:#1a003a;
+  display:flex;justify-content:center;align-items:center;
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+
+/* ── PHONE ── */
+.phone{
+  width:393px;height:852px;
+  background:var(--bg);
+  border-radius:50px;
+  overflow:hidden;
+  position:relative;
+  display:flex;flex-direction:column;
+  box-shadow:0 0 0 2px #2a004a,0 0 80px #820ad144,0 40px 80px #0009;
+}
+
+/* status bar */
+.sbar{
+  height:50px;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;font-size:13px;font-weight:600;color:var(--text);
+  flex-shrink:0;
+}
+.sbar-right{display:flex;gap:6px;align-items:center;font-size:12px}
+
+/* ── SCREENS ── */
+.screen{display:none;flex:1;flex-direction:column;overflow:hidden;min-height:0}
+.screen.active{display:flex}
+
+/* ══════════════════════
+   LOGIN
+══════════════════════ */
+#s-login{
+  background:var(--bg);
+  align-items:center;justify-content:center;
+  gap:28px;padding:40px 32px;
+}
+.nu-wordmark{
+  font-size:52px;font-weight:900;color:var(--purple);
+  letter-spacing:-3px;line-height:1;
+}
+.login-tag{
+  font-size:15px;color:var(--muted);text-align:center;line-height:1.6;
+}
+.login-tag strong{color:var(--text)}
+
+.inp{
+  width:100%;background:var(--surface);
+  border:1.5px solid var(--border);border-radius:16px;
+  padding:17px 18px;color:var(--text);font-size:16px;outline:none;
+  transition:border-color .2s;
+}
+.inp:focus{border-color:var(--purple)}
+.inp::placeholder{color:var(--muted2)}
+
+.btn{
+  width:100%;padding:18px;
+  background:var(--purple);color:#fff;
+  font-size:17px;font-weight:700;border:none;border-radius:16px;
+  cursor:pointer;transition:background .2s,transform .1s;
+}
+.btn:hover{background:var(--purple-light)}
+.btn:active{transform:scale(.98)}
+.btn-ghost{
+  background:transparent;border:1.5px solid var(--purple);
+  color:var(--purple-light);
+}
+.btn-ghost:hover{background:#820ad115}
+
+/* ══════════════════════
+   TOP BAR
+══════════════════════ */
+.topbar{
+  background:var(--bg);
+  padding:10px 22px 8px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,#5a0a9e,var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#fff;
+}
+.topbar-greeting p{color:var(--muted);font-size:12px}
+.topbar-greeting h3{color:var(--text);font-size:16px;font-weight:700}
+.topbar-icons{display:flex;gap:10px}
+.icon-btn{
+  width:38px;height:38px;background:var(--surface);
+  border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;border:none;color:var(--text);
+}
+
+/* ══════════════════════
+   TAB SWITCHER (top)
+══════════════════════ */
+.tab-switcher{
+  display:flex;background:var(--bg);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.tab-pill{
+  flex:1;padding:12px 8px;
+  background:none;border:none;
+  color:var(--muted);font-size:13px;font-weight:600;
+  cursor:pointer;position:relative;transition:color .2s;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.tab-pill.active{color:var(--text)}
+.tab-pill.active::after{
+  content:'';position:absolute;bottom:0;left:16px;right:16px;
+  height:2px;background:var(--purple);border-radius:2px 2px 0 0;
+}
+.tab-pill .pip{
+  width:6px;height:6px;background:var(--purple);border-radius:50%;
+  display:none;
+}
+.tab-pill.active .pip{display:block}
+
+/* scroll containers */
+.tab-body{
+  flex:1;overflow-y:auto;padding:0 0 90px;
+  display:none;
+}
+.tab-body.active{display:block}
+.tab-body::-webkit-scrollbar{display:none}
+
+/* ══════════════════════
+   BALANCE CARD
+══════════════════════ */
+.balance-section{padding:18px 18px 0}
+.balance-card{
+  background:linear-gradient(145deg,#280050,#5a0aa0);
+  border-radius:24px;padding:22px 22px 18px;
+  position:relative;overflow:hidden;
+  border:1px solid #5a1a90;
+}
+.balance-card::before{
+  content:'';position:absolute;
+  right:-50px;top:-50px;width:160px;height:160px;
+  background:rgba(255,255,255,.06);border-radius:50%;
+}
+.balance-card::after{
+  content:'';position:absolute;
+  right:-20px;bottom:-40px;width:100px;height:100px;
+  background:rgba(255,255,255,.04);border-radius:50%;
+}
+.bc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.bc-label{color:rgba(255,255,255,.65);font-size:12px;font-weight:600;letter-spacing:.5px}
+.eye-btn{
+  background:rgba(255,255,255,.12);border:none;border-radius:50%;
+  width:30px;height:30px;color:#fff;font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.bc-amount{
+  font-size:36px;font-weight:800;color:#fff;letter-spacing:-1.5px;margin:4px 0 16px;
+}
+.bc-amount .cop{font-size:18px;font-weight:500;opacity:.8;margin-right:3px}
+.bc-footer{
+  display:flex;justify-content:space-between;
+  padding-top:14px;border-top:1px solid rgba(255,255,255,.12);
+}
+.bc-stat span{color:rgba(255,255,255,.6);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.bc-stat strong{color:#fff;font-size:13px;font-weight:700;display:block;margin-top:2px}
+.bc-stat .hi{color:#7cffc0}
+
+/* ══════════════════════
+   QUICK ACTIONS
+══════════════════════ */
+.qa-row{
+  display:flex;gap:8px;padding:18px 18px 4px;
+  overflow-x:auto;
+}
+.qa-row::-webkit-scrollbar{display:none}
+.qa-btn{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  background:none;border:none;cursor:pointer;min-width:68px;
+}
+.qa-icon{
+  width:52px;height:52px;background:var(--surface);
+  border:1px solid var(--border);border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:21px;transition:background .15s;
+}
+.qa-btn:hover .qa-icon{background:var(--surface2)}
+.qa-btn span{color:var(--muted);font-size:11px;white-space:nowrap}
+
+/* ══════════════════════
+   SECTION LABEL
+══════════════════════ */
+.sec-label{
+  color:var(--muted);font-size:11px;font-weight:700;
+  letter-spacing:1.2px;text-transform:uppercase;
+  padding:16px 22px 8px;
+}
+
+/* ══════════════════════
+   CARD SECTION (in Transacciones)
+══════════════════════ */
+.credit-banner{
+  margin:4px 18px 0;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:18px;cursor:pointer;
+  display:flex;align-items:center;gap:14px;
+  transition:background .15s;
+}
+.credit-banner:hover{background:var(--surface2)}
+.cc-mini{
+  width:56px;height:36px;
+  background:linear-gradient(135deg,#1a0030,#820AD1);
+  border-radius:8px;flex-shrink:0;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:flex-end;
+  padding:4px;
+}
+.cc-mini::after{content:'●●';color:rgba(255,255,255,.3);font-size:10px}
+.cc-info{flex:1}
+.cc-title{color:var(--text);font-size:14px;font-weight:700}
+.cc-sub{color:var(--muted);font-size:12px;margin-top:2px}
+.cc-arrow{color:var(--muted);font-size:18px}
+
+/* ══════════════════════
+   TRANSACTIONS LIST
+══════════════════════ */
+.txn-list{display:flex;flex-direction:column;gap:2px;padding:0 18px}
+.txn{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:13px 15px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:background .15s;
+}
+.txn:hover{background:var(--surface2)}
+.txn-ico{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.txn-main{flex:1}
+.txn-name{color:var(--text);font-size:13px;font-weight:600}
+.txn-date{color:var(--muted);font-size:11px;margin-top:2px}
+.txn-amt{font-size:14px;font-weight:700}
+.txn-amt.out{color:var(--text)}
+.txn-amt.in{color:var(--green)}
+
+/* ══════════════════════
+   PLANEACIÓN TAB
+══════════════════════ */
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.plan-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:16px;cursor:pointer;
+  transition:background .15s;
+}
+.plan-card:hover{background:var(--surface2)}
+.plan-card.full{grid-column:span 2}
+.pc-icon{font-size:26px;margin-bottom:10px}
+.pc-label{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.5px}
+.pc-value{color:var(--text);font-size:18px;font-weight:800;margin-top:3px}
+.pc-sub{color:var(--muted);font-size:11px;margin-top:3px}
+.pc-badge{
+  display:inline-block;background:#00c87520;color:var(--green);
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;
+  margin-top:6px;border:1px solid #00c87540;
+}
+.pc-badge.red{background:#ff4d4d20;color:var(--red);border-color:#ff4d4d40}
+
+.cajitas-list{padding:0 18px;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.cajita{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+}
+.caj-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.caj-info{flex:1}
+.caj-name{color:var(--text);font-size:13px;font-weight:600}
+.caj-progress{
+  height:3px;background:#2a0f4a;border-radius:99px;
+  margin-top:6px;overflow:hidden;
+}
+.caj-fill{height:100%;background:var(--purple);border-radius:99px}
+.caj-amt{color:var(--muted);font-size:12px;text-align:right}
+.caj-pct{color:var(--text);font-size:12px;font-weight:700}
+
+/* ══════════════════════
+   COMPRAS TAB
+══════════════════════ */
+.promo-hero{
+  margin:4px 18px 0;border-radius:20px;overflow:hidden;
+  background:linear-gradient(135deg,#1a003a,#5a0a9e);
+  padding:22px;border:1px solid var(--border);
+}
+.promo-hero h3{color:#fff;font-size:18px;font-weight:800}
+.promo-hero p{color:rgba(255,255,255,.7);font-size:13px;margin-top:4px}
+.promo-hero .pill{
+  display:inline-block;margin-top:12px;
+  background:var(--purple);color:#fff;
+  font-size:12px;font-weight:700;padding:6px 14px;border-radius:99px;
+}
+.deals-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.deal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:14px;cursor:pointer;
+  transition:background .15s;
+}
+.deal:hover{background:var(--surface2)}
+.deal-logo{font-size:28px;margin-bottom:8px}
+.deal-name{color:var(--text);font-size:13px;font-weight:700}
+.deal-off{color:var(--green);font-size:12px;font-weight:600;margin-top:2px}
+.deal-cats{color:var(--muted);font-size:11px;margin-top:4px}
+
+/* ══════════════════════
+   TARJETA SCREEN
+══════════════════════ */
+#s-card{background:var(--bg)}
+.card-scroll{flex:1;overflow-y:auto;padding:0 18px 100px}
+.card-scroll::-webkit-scrollbar{display:none}
+
+.vis-card{
+  background:linear-gradient(135deg,#1a0030 0%,#5a0a9e 50%,#820AD1 100%);
+  border-radius:22px;padding:24px;margin-bottom:18px;
+  position:relative;overflow:hidden;
+  box-shadow:0 10px 40px #820ad133;
+  border:1px solid #7a2aaa;
+}
+.vc-chip{font-size:26px;margin-bottom:16px}
+.vc-num{
+  color:rgba(255,255,255,.85);font-size:16px;
+  letter-spacing:4px;font-family:monospace;
+}
+.vc-row{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-top:18px;
+}
+.vc-holder span{color:rgba(255,255,255,.55);font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.vc-holder strong{color:#fff;font-size:13px;display:block;margin-top:2px}
+.vc-brand{font-size:24px}
+.vc-shine{
+  position:absolute;top:-30px;right:-30px;
+  width:120px;height:120px;
+  background:rgba(255,255,255,.05);border-radius:50%;
+}
+
+.card-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cstat{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:14px;
+}
+.cstat span{color:var(--muted);font-size:11px}
+.cstat strong{color:var(--text);font-size:17px;font-weight:700;display:block;margin-top:3px}
+.cstat .r{color:var(--red)}
+.cstat .g{color:var(--green)}
+
+.uso-bar{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:16px;margin-bottom:12px;
+}
+.uso-top{display:flex;justify-content:space-between;margin-bottom:10px}
+.uso-top span{color:var(--muted);font-size:12px}
+.uso-top strong{color:var(--text);font-size:12px;font-weight:700}
+.bar-bg{background:#2a0f4a;border-radius:99px;height:6px}
+.bar-fill{height:6px;border-radius:99px;background:var(--purple)}
+
+.card-actions{display:flex;gap:8px;margin-bottom:18px}
+.ca-btn{
+  flex:1;padding:13px;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;
+  color:var(--text);font-size:12px;font-weight:600;
+  cursor:pointer;text-align:center;transition:background .15s;
+}
+.ca-btn:hover{background:var(--surface2)}
+
+/* ══════════════════════
+   TRANSFER SCREEN
+══════════════════════ */
+#s-transfer{background:var(--bg)}
+.transfer-scroll{flex:1;overflow-y:auto;padding:0 22px 100px;display:flex;flex-direction:column;gap:16px}
+.transfer-scroll::-webkit-scrollbar{display:none}
+
+.sc-header{
+  padding:12px 22px;display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.back{
+  width:36px;height:36px;background:var(--surface);border:1px solid var(--border);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--text);font-size:18px;cursor:pointer;border:none;
+}
+.sc-header h3{color:var(--text);font-size:17px;font-weight:700}
+
+.llaves-badge{
+  background:var(--purple-dim);border:1px solid var(--purple);
+  border-radius:12px;padding:12px 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.llaves-badge .lk-icon{font-size:22px}
+.llaves-badge .lk-text{font-size:13px;color:var(--muted);line-height:1.4}
+.llaves-badge .lk-text strong{color:var(--text);display:block;font-size:14px}
+
+.amt-display{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:26px 22px;text-align:center;
+}
+.amt-display .cur{color:var(--muted);font-size:15px;margin-bottom:4px}
+.amt-display .amt{
+  color:var(--text);font-size:52px;font-weight:800;
+  letter-spacing:-2px;line-height:1;
+}
+.amt-display .avail{color:var(--muted);font-size:12px;margin-top:8px}
+
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nk{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px;color:var(--text);
+  font-size:20px;font-weight:600;text-align:center;
+  cursor:pointer;transition:background .12s;user-select:none;
+}
+.nk:hover{background:var(--surface2)}
+.nk:active{background:var(--surface3)}
+.nk.del{font-size:16px}
+
+.rec-list{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.rec-item{
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:background .15s;border-bottom:1px solid var(--border);
+}
+.rec-item:last-child{border-bottom:none}
+.rec-item:hover,.rec-item.sel{background:var(--surface2)}
+.rec-av{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,#3a0a6e,var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#fff;font-size:14px;flex-shrink:0;
+}
+.rec-name{color:var(--text);font-size:13px;font-weight:600}
+.rec-id{color:var(--muted);font-size:11px;margin-top:2px}
+.rec-ck{color:var(--purple);font-size:18px;margin-left:auto;display:none}
+.rec-item.sel .rec-ck{display:block}
+
+/* ══════════════════════
+   BOTTOM NAV
+══════════════════════ */
+.bnav{
+  height:82px;background:var(--bg);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:0 8px 14px;flex-shrink:0;
+}
+.bn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;cursor:pointer;padding:8px 14px;border-radius:14px;
+  transition:background .15s;
+}
+.bn:hover{background:var(--surface)}
+.bn-icon{font-size:22px;opacity:.4;transition:opacity .15s}
+.bn-label{color:var(--muted);font-size:10px;transition:color .15s}
+.bn.active .bn-icon{opacity:1}
+.bn.active .bn-label{color:var(--purple-light)}
+
+/* ══════════════════════
+   MODAL
+══════════════════════ */
+.modal-bg{
+  position:absolute;inset:0;background:rgba(0,0,0,.75);
+  display:none;align-items:flex-end;z-index:100;
+}
+.modal-bg.show{display:flex}
+.modal{
+  background:#160025;border-radius:28px 28px 0 0;
+  padding:28px 24px 40px;width:100%;
+  border:1px solid var(--border);border-bottom:none;
+}
+.modal h3{color:var(--text);font-size:20px;font-weight:800;margin-bottom:5px}
+.modal p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.modal-row{
+  display:flex;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.modal-row span{color:var(--muted);font-size:13px}
+.modal-row strong{color:var(--text);font-size:13px}
+.modal-btns{display:flex;gap:10px;margin-top:22px}
+
+/* ══════════════════════
+   MODO TRANQUI BANNER
+══════════════════════ */
+.tranqui-banner{
+  margin:16px 18px 0;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;
+}
+.tb-dot{width:8px;height:8px;background:var(--green);border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 6px var(--green);}
+.tb-text{flex:1;color:var(--muted);font-size:12px;line-height:1.4}
+.tb-text strong{color:var(--text);display:block;font-size:13px}
+.tb-arrow{color:var(--muted);font-size:16px}
+
+/* ══════════════════════
+   TOAST
+══════════════════════ */
+.toast{
+  position:absolute;bottom:104px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:#00c875;color:#fff;font-weight:700;font-size:13px;
+  padding:11px 22px;border-radius:99px;
+  opacity:0;transition:opacity .3s,transform .3s;
+  white-space:nowrap;z-index:200;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+<!-- STATUS BAR -->
+<div class="sbar">
+  <span>9:41</span>
+  <div class="sbar-right">
+    <span>●●●</span><span>📶</span><span>🔋</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     LOGIN
+══════════════════════════ -->
+<div class="screen active" id="s-login">
+  <div class="nu-wordmark">Nu</div>
+  <div>
+    <div style="color:#fff;font-size:24px;font-weight:800;text-align:center">Bienvenida</div>
+    <div class="login-tag" style="margin-top:6px">Tu banco digital en <strong>Colombia</strong></div>
+  </div>
+  <div style="width:100%;display:flex;flex-direction:column;gap:12px">
+    <input class="inp" type="email" placeholder="Correo electrónico" value="nia@nu.com.co"/>
+    <input class="inp" type="password" placeholder="Contraseña" value="••••••••"/>
+  </div>
+  <button class="btn" onclick="gotoMain()">Ingresar</button>
+  <button class="btn btn-ghost" onclick="gotoMain()">Crear cuenta gratis</button>
+  <p style="color:var(--muted2);font-size:11px;text-align:center">
+    Nu Compañía de Financiamiento · Vigilada SuperFinanciera
+  </p>
+</div>
+
+<!-- ══════════════════════════
+     MAIN (3 tabs)
+══════════════════════════ -->
+<div class="screen" id="s-main">
+
+  <!-- top bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="avatar">NI</div>
+      <div class="topbar-greeting">
+        <p>Buenos días</p>
+        <h3>Nia 👋</h3>
+      </div>
+    </div>
+    <div class="topbar-icons">
+      <button class="icon-btn" onclick="showToast('Sin notificaciones nuevas')">🔔</button>
+      <button class="icon-btn" onclick="showToast('Modo Tranqui activado 🔒')">🔒</button>
+    </div>
+  </div>
+
+  <!-- tab switcher -->
+  <div class="tab-switcher">
+    <button class="tab-pill active" id="tp-tx" onclick="switchTab('tx')">
+      <div class="pip"></div> Transacciones
+    </button>
+    <button class="tab-pill" id="tp-pl" onclick="switchTab('pl')">
+      <div class="pip"></div> Planeación
+    </button>
+    <button class="tab-pill" id="tp-cp" onclick="switchTab('cp')">
+      <div class="pip"></div> Compras
+    </button>
+  </div>
+
+  <!-- ── TAB: TRANSACCIONES ── -->
+  <div class="tab-body active" id="tb-tx">
+
+    <!-- Balance cuenta -->
+    <div class="balance-section">
+      <div class="balance-card">
+        <div class="bc-top">
+          <div class="bc-label">Cuenta de Ahorros Nu</div>
+          <button class="eye-btn" id="eye" onclick="toggleBal()">👁</button>
+        </div>
+        <div class="bc-amount" id="bal-display">
+          <span class="cop">COP</span>4.250.000
+        </div>
+        <div class="bc-footer">
+          <div class="bc-stat">
+            <span>Disponible</span>
+            <strong>COP 4.250.000</strong>
+          </div>
+          <div class="bc-stat">
+            <span>Remuneración</span>
+            <strong class="hi">+4,5% E.A.</strong>
+          </div>
+          <div class="bc-stat">
+            <span>Ganado hoy</span>
+            <strong>+$524</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="qa-row">
+      <button class="qa-btn" onclick="gotoTransfer()">
+        <div class="qa-icon">🔑</div>
+        <span>Llaves Nu</span>
+      </button>
+      <button class="qa-btn" onclick="showToast('Abriendo PSE...')">
+        <div class="qa-icon">🏦</div>
+        <span>Pagar</span>
+      </button>
+      <button class="qa-btn" onclick="gotoTransfer()">
+        <div class="qa-icon">↗️</div>
+        <span>Transferir</span>
+      </button>
+      <button class="qa-btn" onclick="showToast('Recarga desde tu banco')">
+        <div class="qa-icon">⬇️</div>
+        <span>Recargar</span>
+      </button>
+      <button class="qa-btn" onclick="showToast('Abriendo cobros...')">
+        <div class="qa-icon">💬</div>
+        <span>Cobrar</span>
+      </button>
+    </div>
+
+    <!-- Modo Tranqui -->
+    <div class="tranqui-banner" onclick="showToast('Modo Tranqui activado ✓')">
+      <div class="tb-dot"></div>
+      <div class="tb-text">
+        <strong>Modo Tranqui</strong>
+        Actívalo para proteger tu dinero al salir de casa
+      </div>
+      <div class="tb-arrow">›</div>
+    </div>
+
+    <!-- Tarjeta de crédito banner -->
+    <div class="sec-label">Mi tarjeta</div>
+    <div class="credit-banner" onclick="gotoCard()">
+      <div class="cc-mini"></div>
+      <div class="cc-info">
+        <div class="cc-title">Tarjeta de Crédito Nu</div>
+        <div class="cc-sub">Cupo disponible: <strong style="color:#fff">COP 3.180.000</strong></div>
+      </div>
+      <div class="cc-arrow">›</div>
+    </div>
+
+    <!-- Movimientos -->
+    <div class="sec-label">Últimos movimientos</div>
+    <div class="txn-list">
+      <div class="txn">
+        <div class="txn-ico" style="background:#0d2a1a">🛒</div>
+        <div class="txn-main">
+          <div class="txn-name">Éxito Chapinero</div>
+          <div class="txn-date">Hoy, 08:32 · Débito</div>
+        </div>
+        <div class="txn-amt out">-$87.500</div>
+      </div>
+      <div class="txn">
+        <div class="txn-ico" style="background:#2a1a08">🚗</div>
+        <div class="txn-main">
+          <div class="txn-name">Uber</div>
+          <div class="txn-date">Ayer, 19:14 · Débito</div>
+        </div>
+        <div class="txn-amt out">-$24.300</div>
+      </div>
+      <div class="txn">
+        <div class="txn-ico" style="background:#082a14">💸</div>
+        <div class="txn-main">
+          <div class="txn-name">Nómina Nubank</div>
+          <div class="txn-date">Jun 5, 07:00 · Llave</div>
+        </div>
+        <div class="txn-amt in">+$8.500.000</div>
+      </div>
+      <div class="txn">
+        <div class="txn-ico" style="background:#1a082a">🎵</div>
+        <div class="txn-main">
+          <div class="txn-name">Spotify</div>
+          <div class="txn-date">Jun 3, 12:01 · Débito</div>
+        </div>
+        <div class="txn-amt out">-$19.900</div>
+      </div>
+      <div class="txn">
+        <div class="txn-ico" style="background:#0d1a2a">🍔</div>
+        <div class="txn-main">
+          <div class="txn-name">Rappi</div>
+          <div class="txn-date">Jun 2, 21:45 · Débito</div>
+        </div>
+        <div class="txn-amt out">-$52.000</div>
+      </div>
+      <div class="txn">
+        <div class="txn-ico" style="background:#2a0d1a">☕</div>
+        <div class="txn-main">
+          <div class="txn-name">Juan Valdez</div>
+          <div class="txn-date">Jun 1, 09:15 · Crédito</div>
+        </div>
+        <div class="txn-amt out">-$18.500</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB: PLANEACIÓN ── -->
+  <div class="tab-body" id="tb-pl">
+
+    <div class="sec-label" style="padding-top:18px">Mi planeación</div>
+
+    <div class="plan-grid">
+      <div class="plan-card" onclick="showToast('Abriendo CDT Nu...')">
+        <div class="pc-icon">📦</div>
+        <div class="pc-label">CDT Nu</div>
+        <div class="pc-value">COP 2.000.000</div>
+        <div class="pc-sub">Vence: Sep 11, 2025</div>
+        <div class="pc-badge">+8,2% E.A.</div>
+      </div>
+      <div class="plan-card" onclick="showToast('Abriendo préstamo...')">
+        <div class="pc-icon">💰</div>
+        <div class="pc-label">Préstamo Nu</div>
+        <div class="pc-value">$1.500.000</div>
+        <div class="pc-sub">Saldo pendiente</div>
+        <div class="pc-badge red">3 cuotas</div>
+      </div>
+      <div class="plan-card full" onclick="showToast('Abriendo resumen financiero...')">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="pc-label">Salud financiera</div>
+            <div class="pc-value">Muy buena 🟢</div>
+          </div>
+          <div style="font-size:38px">📊</div>
+        </div>
+        <div style="background:#2a0f4a;border-radius:99px;height:6px;margin-top:12px">
+          <div style="width:72%;height:6px;background:var(--green);border-radius:99px"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px">
+          <span style="color:var(--muted);font-size:11px">Score Nu</span>
+          <span style="color:var(--text);font-size:11px;font-weight:700">720 / 1000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">Mis Cajitas</div>
+    <div class="cajitas-list">
+      <div class="cajita" onclick="showToast('Abriendo Cajita Viaje...')">
+        <div class="caj-dot" style="background:#f5c518"></div>
+        <div class="caj-info">
+          <div class="caj-name">✈️ Viaje a Cartagena</div>
+          <div class="caj-progress"><div class="caj-fill" style="width:65%"></div></div>
+        </div>
+        <div>
+          <div class="caj-pct">65%</div>
+          <div class="caj-amt">$650k / $1M</div>
+        </div>
+      </div>
+      <div class="cajita" onclick="showToast('Abriendo Cajita Emergencias...')">
+        <div class="caj-dot" style="background:#00c875"></div>
+        <div class="caj-info">
+          <div class="caj-name">🛡️ Fondo de emergencias</div>
+          <div class="caj-progress"><div class="caj-fill" style="width:40%"></div></div>
+        </div>
+        <div>
+          <div class="caj-pct">40%</div>
+          <div class="caj-amt">$800k / $2M</div>
+        </div>
+      </div>
+      <div class="cajita" onclick="showToast('Abriendo Cajita Rumbas...')">
+        <div class="caj-dot" style="background:#e040fb"></div>
+        <div class="caj-info">
+          <div class="caj-name">🎉 Rumbas y planes</div>
+          <div class="caj-progress"><div class="caj-fill" style="width:20%"></div></div>
+        </div>
+        <div>
+          <div class="caj-pct">20%</div>
+          <div class="caj-amt">$100k / $500k</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:18px">
+      <button class="btn" onclick="showToast('Creando nueva cajita...')">+ Nueva Cajita</button>
+    </div>
+  </div>
+
+  <!-- ── TAB: COMPRAS ── -->
+  <div class="tab-body" id="tb-cp">
+
+    <div class="promo-hero">
+      <h3>🎁 Descuentos para ti</h3>
+      <p>Beneficios exclusivos con tu tarjeta Nu en Colombia</p>
+      <div class="pill">Ver todos</div>
+    </div>
+
+    <div class="sec-label">Ofertas del mes</div>
+    <div class="deals-grid">
+      <div class="deal" onclick="showToast('Abriendo oferta Rappi...')">
+        <div class="deal-logo">🍔</div>
+        <div class="deal-name">Rappi</div>
+        <div class="deal-off">20% de descuento</div>
+        <div class="deal-cats">Comida a domicilio</div>
+      </div>
+      <div class="deal" onclick="showToast('Abriendo oferta Netflix...')">
+        <div class="deal-logo">🎬</div>
+        <div class="deal-name">Netflix</div>
+        <div class="deal-off">1 mes gratis</div>
+        <div class="deal-cats">Entretenimiento</div>
+      </div>
+      <div class="deal" onclick="showToast('Abriendo oferta Falabella...')">
+        <div class="deal-logo">🛍️</div>
+        <div class="deal-name">Falabella</div>
+        <div class="deal-off">15% en moda</div>
+        <div class="deal-cats">Ropa y hogar</div>
+      </div>
+      <div class="deal" onclick="showToast('Abriendo oferta Avianca...')">
+        <div class="deal-logo">✈️</div>
+        <div class="deal-name">Avianca</div>
+        <div class="deal-off">Miles x2</div>
+        <div class="deal-cats">Viajes</div>
+      </div>
+      <div class="deal" onclick="showToast('Abriendo oferta Cinépolis...')">
+        <div class="deal-logo">🎥</div>
+        <div class="deal-name">Cinépolis</div>
+        <div class="deal-off">2x1 martes</div>
+        <div class="deal-cats">Cine</div>
+      </div>
+      <div class="deal" onclick="showToast('Abriendo oferta Spotify...')">
+        <div class="deal-logo">🎵</div>
+        <div class="deal-name">Spotify</div>
+        <div class="deal-off">3 meses gratis</div>
+        <div class="deal-cats">Música</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- bottom nav -->
+  <div class="bnav">
+    <button class="bn active" id="bn-home" onclick="setNav('home')">
+      <div class="bn-icon">🏠</div>
+      <div class="bn-label">Inicio</div>
+    </button>
+    <button class="bn" id="bn-transfer" onclick="gotoTransfer(); setNav('transfer')">
+      <div class="bn-icon">🔑</div>
+      <div class="bn-label">Llaves Nu</div>
+    </button>
+    <button class="bn" id="bn-card" onclick="gotoCard(); setNav('card')">
+      <div class="bn-icon">💳</div>
+      <div class="bn-label">Tarjeta</div>
+    </button>
+    <button class="bn" id="bn-profile" onclick="showToast('Perfil de Nia')">
+      <div class="bn-icon">👤</div>
+      <div class="bn-label">Perfil</div>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     TARJETA SCREEN
+══════════════════════════ -->
+<div class="screen" id="s-card">
+  <div class="sc-header">
+    <button class="back" onclick="backToMain()">←</button>
+    <h3>Tarjeta de Crédito Nu</h3>
+  </div>
+  <div class="card-scroll">
+
+    <div class="vis-card">
+      <div class="vc-shine"></div>
+      <div class="vc-chip">▣</div>
+      <div class="vc-num">5253  ••••  ••••  4821</div>
+      <div class="vc-row">
+        <div class="vc-holder">
+          <span>Titular</span>
+          <strong>NIA OSORIO</strong>
+        </div>
+        <div class="vc-brand">Mastercard®</div>
+      </div>
+    </div>
+
+    <div class="card-stats">
+      <div class="cstat">
+        <span>Cupo total</span>
+        <strong>COP 5.000.000</strong>
+      </div>
+      <div class="cstat">
+        <span>Cupo disponible</span>
+        <strong class="g">COP 3.180.000</strong>
+      </div>
+      <div class="cstat">
+        <span>Saldo factura</span>
+        <strong class="r">COP 1.820.000</strong>
+      </div>
+      <div class="cstat">
+        <span>Fecha de corte</span>
+        <strong>Jun 25</strong>
+      </div>
+    </div>
+
+    <div class="uso-bar">
+      <div class="uso-top">
+        <span>Uso del cupo</span>
+        <strong>36,4%</strong>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" style="width:36.4%"></div>
+      </div>
+    </div>
+
+    <div class="card-actions">
+      <div class="ca-btn" onclick="showToast('Cuotas ajustadas')">✏️ Cambiar cuotas</div>
+      <div class="ca-btn" onclick="showToast('Tarjeta bloqueada 🔒')">🔒 Bloquear</div>
+      <div class="ca-btn" onclick="showToast('Límite actualizado')">⚙️ Límites</div>
+    </div>
+
+    <div class="sec-label" style="padding:0 4px 8px">Últimos cargos</div>
+    <div class="txn-list" style="padding:0">
+      <div class="txn">
+        <div class="txn-ico" style="background:#2a0814">☕</div>
+        <div class="txn-main">
+          <div class="txn-name">Juan Valdez</div>
+          <div class="txn-date">Jun 9 · Crédito</div>
+        </div>
+        <div class="txn-amt out">-$18.500</div>
+      </div>
+      <div class="txn">
+        <div class="txn-ico" style="background:#080d1a">🛍️</div>
+        <div class="txn-main">
+          <div class="txn-name">Zara Andino</div>
+          <div class="txn-date">Jun 7 · Crédito</div>
+        </div>
+        <div class="txn-amt out">-$189.900</div>
+      </div>
+      <div class="txn">
+        <div class="txn-ico" style="background:#14082a">🎬</div>
+        <div class="txn-main">
+          <div class="txn-name">Netflix</div>
+          <div class="txn-date">Jun 1 · Crédito</div>
+        </div>
+        <div class="txn-amt out">-$34.900</div>
+      </div>
+    </div>
+
+    <button class="btn" style="margin-top:20px" onclick="showToast('Pago procesado ✓')">Pagar factura</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     TRANSFER SCREEN
+══════════════════════════ -->
+<div class="screen" id="s-transfer">
+  <div class="sc-header">
+    <button class="back" onclick="backToMain()">←</button>
+    <h3>Transferir con Llaves Nu</h3>
+  </div>
+  <div class="transfer-scroll">
+
+    <div class="llaves-badge">
+      <div class="lk-icon">🔑</div>
+      <div class="lk-text">
+        <strong>Llaves en Nu</strong>
+        Envía gratis e inmediato a cualquier banco con tu llave (celular, email o cédula)
+      </div>
+    </div>
+
+    <div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:8px">¿Cuánto envías?</div>
+      <div class="amt-display">
+        <div class="cur">COP</div>
+        <div class="amt" id="tr-amt">0</div>
+        <div class="avail">Disponible: COP 4.250.000</div>
+      </div>
+    </div>
+
+    <div class="numpad">
+      <div class="nk" onclick="nk('1')">1</div>
+      <div class="nk" onclick="nk('2')">2</div>
+      <div class="nk" onclick="nk('3')">3</div>
+      <div class="nk" onclick="nk('4')">4</div>
+      <div class="nk" onclick="nk('5')">5</div>
+      <div class="nk" onclick="nk('6')">6</div>
+      <div class="nk" onclick="nk('7')">7</div>
+      <div class="nk" onclick="nk('8')">8</div>
+      <div class="nk" onclick="nk('9')">9</div>
+      <div class="nk" onclick="nk('000')">000</div>
+      <div class="nk" onclick="nk('0')">0</div>
+      <div class="nk del" onclick="nd()">⌫</div>
+    </div>
+
+    <div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:8px">Enviar a</div>
+      <div class="rec-list">
+        <div class="rec-item" onclick="selRec(this,'Carlos Medina','Llave: 316 *** 7891')">
+          <div class="rec-av">CM</div>
+          <div>
+            <div class="rec-name">Carlos Medina</div>
+            <div class="rec-id">🔑 316 *** 7891 · Nequi</div>
+          </div>
+          <div class="rec-ck">✓</div>
+        </div>
+        <div class="rec-item" onclick="selRec(this,'Ana García','Llave: ana@nu.com.co')">
+          <div class="rec-av">AG</div>
+          <div>
+            <div class="rec-name">Ana García</div>
+            <div class="rec-id">🔑 ana@nu.com.co · Nu</div>
+          </div>
+          <div class="rec-ck">✓</div>
+        </div>
+        <div class="rec-item" onclick="selRec(this,'David Ramos','Llave: 321 *** 0012')">
+          <div class="rec-av">DR</div>
+          <div>
+            <div class="rec-name">David Ramos</div>
+            <div class="rec-id">🔑 321 *** 0012 · Daviplata</div>
+          </div>
+          <div class="rec-ck">✓</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" onclick="confirmTransfer()">Continuar</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>Confirmar envío</h3>
+    <p>Tu transferencia será inmediata y sin costo</p>
+    <div class="modal-row"><span>Monto</span><strong id="m-amt">COP 0</strong></div>
+    <div class="modal-row"><span>Para</span><strong id="m-rec">–</strong></div>
+    <div class="modal-row"><span>Llave</span><strong id="m-llave">–</strong></div>
+    <div class="modal-row"><span>Canal</span><strong>Llaves Nu · Gratis</strong></div>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" style="flex:1;padding:14px" onclick="closeModal()">Cancelar</button>
+      <button class="btn" style="flex:1;padding:14px" onclick="doTransfer()">Enviar ahora</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓</div>
+
+</div><!-- /phone -->
+
+<script>
+// ── Navigation ──
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function gotoMain(){showScreen('s-main')}
+function gotoCard(){showScreen('s-card')}
+function gotoTransfer(){showScreen('s-transfer')}
+function backToMain(){showScreen('s-main')}
+
+// ── Tabs ──
+function switchTab(id){
+  ['tx','pl','cp'].forEach(t=>{
+    document.getElementById('tp-'+t).classList.toggle('active',t===id);
+    document.getElementById('tb-'+t).classList.toggle('active',t===id);
+  });
+}
+
+// ── Bottom nav ──
+function setNav(id){
+  ['home','transfer','card','profile'].forEach(n=>{
+    const el=document.getElementById('bn-'+n);
+    if(el) el.classList.toggle('active',n===id);
+  });
+}
+
+// ── Balance toggle ──
+let balHidden=false;
+function toggleBal(){
+  balHidden=!balHidden;
+  document.getElementById('bal-display').innerHTML=balHidden
+    ?'<span class="cop">COP</span>••••••'
+    :'<span class="cop">COP</span>4.250.000';
+  document.getElementById('eye').textContent=balHidden?'🙈':'👁';
+}
+
+// ── Numpad ──
+let tv='';
+function nk(v){if(tv.length>=9)return;tv+=v;updAmt()}
+function nd(){tv=tv.slice(0,-1);updAmt()}
+function updAmt(){
+  const n=parseInt(tv||'0');
+  document.getElementById('tr-amt').textContent=n.toLocaleString('es-CO');
+}
+
+// ── Recipients ──
+let selR=null;
+function selRec(el,name,llave){
+  document.querySelectorAll('.rec-item').forEach(r=>r.classList.remove('sel'));
+  el.classList.add('sel');
+  selR={name,llave};
+}
+
+// ── Transfer ──
+function confirmTransfer(){
+  const n=parseInt(tv||'0');
+  if(n<1000){showToast('Ingresa un monto válido');return}
+  if(!selR){showToast('Selecciona un destinatario');return}
+  document.getElementById('m-amt').textContent='COP '+n.toLocaleString('es-CO');
+  document.getElementById('m-rec').textContent=selR.name;
+  document.getElementById('m-llave').textContent=selR.llave;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function doTransfer(){
+  closeModal();tv='';updAmt();
+  document.querySelectorAll('.rec-item').forEach(r=>r.classList.remove('sel'));
+  selR=null;
+  showToast('✓ Transferencia enviada gratis');
+}
+
+// ── Toast ──
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>
